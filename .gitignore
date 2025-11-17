@@ -1,0 +1,31 @@
+# Create .gitignore with these contents:
+echo "# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Database
+*.sqlite3
+*.db
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Static files
+/static/
+/media/
+
+# Logs
+*.log" > .gitignore

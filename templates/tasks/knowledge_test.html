@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Knowledge Test - {{ task.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .test-card { border: 1px solid #ddd; padding: 30px; border-radius: 8px; }
+        input[type="text"] { width: 100%; padding: 10px; margin: 10px 0; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>🧠 Knowledge Test</h1>
+        <p><strong>Task:</strong> {{ task.title }}</p>
+        <p><strong>Question:</strong> {{ knowledge_test.question }}</p>
+        
+        <form id="knowledgeTestForm">
+            {% csrf_token %}
+            <input type="text" name="answer" placeholder="Enter your answer..." required>
+            <button type="submit">Submit Answer</button>
+        </form>
+        
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        document.getElementById('knowledgeTestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            fetch("{% url 'knowledge-test' task.id %}", {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById('result');
+                if (data.correct) {
+                    resultDiv.innerHTML = '<p style="color: green;">✅ Correct! Well done.</p>';
+                } else {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ Incorrect. Try again!</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

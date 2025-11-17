@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task: {{ task.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .task-card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .btn { display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="task-card">
+        <h1>📋 {{ task.title }}</h1>
+        <p><strong>Description:</strong> {{ task.description }}</p>
+        <p><strong>Status:</strong> 
+            {% if task.status == 'completed' %}
+    <span style="color: green;">
+{% else %}
+    <span style="color: orange;">
+{% endif %}
+    {{ task.status|title }}
+</span>
+        </p>
+        <p><strong>Due Date:</strong> {{ task.due_date|default:"No due date" }}</p>
+        <p><strong>Assigned to:</strong> {{ task.assigned_user.username }}</p>
+        
+        <a class="btn" href="{% url 'knowledge-test' task.id %}">Take Knowledge Test</a>
+    </div>
+</body>
+</html>
