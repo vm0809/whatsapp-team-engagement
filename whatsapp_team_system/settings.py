@@ -129,3 +129,21 @@ USE_TZ = True
 
 # WSGI Configuration
 WSGI_APPLICATION = 'whatsapp_team_system.wsgi.application'
+
+# CSRF Trusted Origins for Railway
+CSRF_TRUSTED_ORIGINS = [
+    'https://fearless-luck-production-07ef.up.railway.app',
+    'https://*.up.railway.app'
+]
+
+# If you want to handle both development and production:
+if not DEBUG:
+    CSRF_TRUSTED_ORIGINS = [
+        'https://fearless-luck-production-07ef.up.railway.app',
+        'https://*.up.railway.app'
+    ]
+else:
+    CSRF_TRUSTED_ORIGINS = [
+        'http://localhost:8000',
+        'http://127.0.0.1:8000'
+    ]
