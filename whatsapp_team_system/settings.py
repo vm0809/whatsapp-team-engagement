@@ -118,3 +118,5 @@ LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
+
+WSGI_APPLICATION = 'whatsapp_team_system.wsgi.application'
