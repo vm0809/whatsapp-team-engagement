@@ -1,12 +1,12 @@
 from django_q.tasks import async_task
 
-def send_scheduled_reminders():
+def send_scheduled_reminders():   #The Scheduler will call this function every 3 hours
     """Send reminders every 3 hours for pending tasks"""
     from django.utils import timezone
     from tasks.models import Task, TaskReminder
     from .services import WhatsAppService, VoiceCallService
     
-    three_hours_ago = timezone.now() - timezone.timedelta(hours=3)
+    three_hours_ago = timezone.now() - timezone.timedelta(hours=3)   #Calculate Time Window 
     
     # Get pending tasks that haven't been reminded in last 3 hours
     pending_tasks = Task.objects.filter(
@@ -16,7 +16,7 @@ def send_scheduled_reminders():
     )
     
     for task in pending_tasks:
-        async_task('reminders.tasks.send_task_reminder', task.id)
+        async_task('reminders.tasks.send_task_reminder', task.id) #end each task to background workers for processing
     
     print(f"✅ Scheduled reminders queued for {pending_tasks.count()} tasks")
     return f"Scheduled {pending_tasks.count()} tasks"

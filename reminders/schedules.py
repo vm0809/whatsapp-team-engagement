@@ -11,7 +11,7 @@ def setup_automatic_reminders():
     Schedule.objects.create(
         name='3-hour-task-reminders',
         func='reminders.tasks.send_scheduled_reminders',
-        minutes=180,  # Every 3 hours
+        minutes=1,  # Every 3 hours
         repeats=-1,   # Repeat forever
         next_run=timezone.now() + timezone.timedelta(minutes=1)  # Start in 1 minute
     )
