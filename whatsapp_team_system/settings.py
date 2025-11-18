@@ -72,6 +72,7 @@ META_ACCESS_TOKEN = os.getenv('META_ACCESS_TOKEN')
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', 'sqla+sqlite:///celery.db')
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Django-Q Configuration (Alternative to Celery for automatic reminders)
