@@ -54,13 +54,21 @@ TEMPLATES = [
     },
 ]
 
-# SQLite Database Configuration
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# Database Configuration - SQLite locally, PostgreSQL on Railway
+if 'DATABASE_URL' in os.environ:
+    # Production - Use PostgreSQL (Railway)
+    import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.config(default=os.environ.get('DATABASE_URL'))
     }
-}
+else:
+    # Development - Use SQLite (Your local machine)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 # API Configurations
 TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID')
@@ -119,4 +127,5 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
+# WSGI Configuration
 WSGI_APPLICATION = 'whatsapp_team_system.wsgi.application'
