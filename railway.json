@@ -3,6 +3,6 @@
     "builder": "nixpacks"
   },
   "deploy": {
-    "startCommand": "python manage.py migrate && python manage.py collectstatic --noinput && python manage.py createsuperuser --noinput || true && gunicorn whatsapp_team_system.wsgi:application --bind 0.0.0.0:$PORT"
+    "startCommand": "python manage.py migrate && python manage.py collectstatic --noinput && (python manage.py createsuperuser --noinput || echo 'Superuser already exists') && gunicorn whatsapp_team_system.wsgi:application --bind 0.0.0.0:$PORT"
   }
 }
